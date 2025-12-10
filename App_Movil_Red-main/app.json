@@ -15,9 +15,6 @@
     "platforms": [
       "ios",
       "android"
-    ],
-    "plugins": [
-      "expo-maps"
     ]
   }
 }

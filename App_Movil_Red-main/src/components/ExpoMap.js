@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 let MapView, Marker, Polyline;
 
-export default function ExpoMap({ initialCenter = { latitude: -19.0461, longitude: -65.2592 }, markers = [], route = [] }) {
+// Sucre, Bolivia coordinates (center used across map components)
+const SUCRE_CENTER = { latitude: -19.0196, longitude: -65.2619 };
+
+export default function ExpoMap({ initialCenter = SUCRE_CENTER, markers = [], route = [] }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -31,9 +34,10 @@ export default function ExpoMap({ initialCenter = { latitude: -19.0461, longitud
       <MapView
         style={styles.map}
         mapType="standard"
-        initialCamera={{
-          center: { latitude: initialCenter.latitude, longitude: initialCenter.longitude },
-          zoom: 14,
+          initialCamera={{
+            center: { latitude: initialCenter.latitude, longitude: initialCenter.longitude },
+            // zoom 13 gives a good city-level view for routes in Sucre
+            zoom: 13,
           pitch: 0,
           heading: 0,
         }}
